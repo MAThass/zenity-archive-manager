@@ -33,14 +33,14 @@ FILE_PATH=`zenity --entry --title "" --text "Podaj sciezke" `
 ##################################################################################
 Choose_file_path()
 {
-FILE_PATH=`zenity --file-selection`
+FILE_PATH=`zenity --file-selection -`
 }
 ##################################################################################
 # wczytanie sciezki do pliku
 ##################################################################################
 Get_directory_path()
 {
-TARGET_PATH=`zenity --entry-text "$TARGET_PATH" --title "" --text "Podaj sciezke" `
+TARGET_PATH=`zenity --entry --title " " --text "Podaj sciezke" `
 }
 ##################################################################################
 # wybor sciezki do pliku
@@ -48,6 +48,12 @@ TARGET_PATH=`zenity --entry-text "$TARGET_PATH" --title "" --text "Podaj sciezke
 Choose_directory_path()
 {
 TARGET_PATH=`zenity --file-selection --directory`
+}
+
+
+Choose_arch_path()
+{
+FILE_PATH=`zenity --file-selection --file-filter=""*.tar"  "*.tar.gz"  "*.zip""`
 }
 
 
@@ -212,20 +218,22 @@ UnPack()
         DELETE_ARCH="NO"
         if [ $EXTENSION = "gz" ]; then
             Do_delete
-            COMAND="tar -xzvf"
-
-            COMPRESS_COMAND="tar -zcvf $TARGET_PATH'/'$ARCH_NAME.tar.gz $FILE_PATH"
-        eval $COMPRESS_COMAND
+            COMAND="tar -xzvf $FILE_PATH -C $TARGET_PATH"
 
         elif [ $EXTENSION = "tar" ]; then
             Do_delete
-            COMAND="tar -xvf"
+            COMAND="tar -xvf $FILE_PATH -C $TARGET_PATH"
 
         elif [ $EXTENSION = "zip" ] ; then
             Do_delete
-            COMAND="unzip "
+            COMAND="unzip $FILE_PATH -d $TARGET_PATH"
         else
             zenity --warning --text "Wskazany plik to nie archiwum"
+        fi
+
+        eval $COMAND
+        if [ $DELETE_ARCH = "YES" ]; then
+            rm $FILE_PATH
         fi
 
     else
@@ -257,13 +265,13 @@ TARGET_PATH="."
 OPCJA_MENU="-"
 COMPRESS_COMAND=""
 DELETE_ARCH=""
-until [ "OPCJA_MENU" = "8. cofnij do menu glownego" ] || [ "OPCJA_MENU" = "" ] ;
+until [ "$OPCJA_MENU" = "6. cofnij do menu glownego" ] || [ "$OPCJA_MENU" = "" ] ;
 do
 DISPLAY_TEXT="\nSciezka do archiwum: $FILE_PATH \nSciezka docelowa dla wypakowanych plikow: $TARGET_PATH"
 Display_extracts_file_menu
 case OPCJA_MENU in
 "1. Podaj sciezke do folderu lub pliku") Get_file_path;;
-"2. Wybierz plik") Choose_file_path;;
+"2. Wybierz plik") Choose_arch_path;;
 "3. Podaj gdzie umiescic archiwum") Get_directory_path;;
 "4. Wybierz folder do umieszczenia archiwum") Choose_directory_path;;
 "5. Wypakuj plik") UnPack;;
