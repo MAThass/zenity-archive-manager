@@ -25,7 +25,8 @@
 # obsluga parametruow startowych programu
 ##################################################################################
 show_version_info() {
-    echo "Program do pakowanie i odpakowywania plików, \nsprawdzania zawartosci oraz wyszukiwania frazy w archiwum"
+    echo "Program do pakowanie i odpakowywania plików,"
+    echo "nsprawdzania zawartosci oraz wyszukiwania frazy w archiwum"
     echo "Autor: Mateusz Formela"
     echo "Wersja: 1.0"
 }
