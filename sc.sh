@@ -22,6 +22,36 @@
 
 
 ##################################################################################
+# obsluga parametruow startowych programu
+##################################################################################show_version_info() {
+    echo "Program do pakowanie i odpakowywania plików, \nsprawdzania zawartosci oraz wyszukiwania frazy w archiwum"
+    echo "Autor: Mateusz Formela"
+    echo "Wersja: 1.0"
+}
+show_help() {
+    echo "Opcje:"
+    echo "  -v          Wyświetla informacje o wersji i autorze."
+    echo "  -h          Wyświetla krótką pomoc."
+}
+while getopts ":vh" option; do
+    case $option in
+        v)
+            show_version_info
+            exit
+            ;;
+        h)
+            show_help
+            exit
+            ;;
+        \?)
+            echo "Nieprawidłowa opcja: -$OPTARG" >&2
+            show_help
+            exit 1
+            ;;
+    esac
+done
+
+##################################################################################
 # wczytanie sciezki do pliku
 ##################################################################################
 Get_file_path()
